@@ -1,0 +1,319 @@
+
+<h2 class="sr-only">客語冒險島 — 大埔腔客家話學習應用，包含課程、測驗、書寫練習與任務系統</h2>
+<style>
+.hw{font-family:'Courier New',monospace;background:#0F0F1A;color:#F8F8F8;border-radius:12px;overflow:hidden;min-height:500px}
+.hh{background:#E8252A;border-bottom:4px solid #000;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.hlogo{font-size:11px;font-weight:700;color:#F8D030;text-shadow:2px 2px 0 #000;line-height:1.8;letter-spacing:1px}
+.hlogo small{color:#fff;font-size:8px;display:block;letter-spacing:.5px}
+.hstats{display:flex;gap:8px}
+.hstat{background:#0F0F1A;border:2px solid #000;padding:3px 9px;font-size:10px;color:#F8D030;font-weight:700}
+.hbody{display:flex;min-height:460px}
+.hsb{width:160px;flex-shrink:0;background:#1A1A2E;border-right:4px solid #000;padding:10px 8px}
+.hcont{flex:1;padding:16px;overflow-y:auto;max-height:460px;background:#0F0F1A}
+.mascot{text-align:center;font-size:28px;padding:6px 0}
+.lv{font-size:8px;font-weight:700;background:#F8D030;color:#000;padding:2px 6px;text-align:center;margin-bottom:8px;border:2px solid #000}
+.hr2{border:none;border-top:3px solid #2a2a3e;margin:8px 0}
+.nsec{font-size:7px;font-weight:700;color:#444;margin:8px 0 4px;letter-spacing:.1em}
+.nbtn{width:100%;font-size:8px;font-weight:700;background:#1A1A2E;border:2px solid #444;color:#888;padding:8px 10px;text-align:left;cursor:pointer;margin-bottom:5px;line-height:1.6;font-family:'Courier New',monospace;transition:all .1s}
+.nbtn:hover,.nbtn.on{background:#4488CC;border-color:#fff;color:#fff;box-shadow:3px 3px 0 #000;transform:translate(-1px,-1px)}
+.ptitle{font-size:12px;font-weight:700;color:#F8D030;text-shadow:2px 2px 0 #000;margin-bottom:16px;letter-spacing:.5px}
+.sc{display:none}.sc.on{display:block}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.mc{background:#1A1A2E;border:3px solid #444;padding:12px 10px;cursor:pointer;transition:all .1s}
+.mc:hover{border-color:#F8D030;box-shadow:3px 3px 0 #000;transform:translate(-2px,-2px)}
+.mc.lk{opacity:.35;cursor:not-allowed}.mc.lk:hover{transform:none;box-shadow:none;border-color:#444}
+.mc-ic{font-size:24px;margin-bottom:5px}
+.mc-t{font-size:8px;font-weight:700;color:#F8D030;margin-bottom:3px;line-height:1.6}
+.mc-s{font-size:10px;color:#888}
+.mc-pb{height:4px;background:#333;border:2px solid #000;margin-top:5px;overflow:hidden}
+.mc-pf{height:100%;background:#3AA644;transition:width .4s}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lc{background:#1A1A2E;border:3px solid #444;padding:11px;cursor:pointer;transition:all .1s}
+.lc:hover{border-color:#4488CC;box-shadow:3px 3px 0 #000;transform:translate(-1px,-1px)}
+.lc-ic{font-size:22px;margin-bottom:5px}
+.lc-t{font-size:8px;font-weight:700;color:#F8D030;margin-bottom:3px;line-height:1.6}
+.lc-h{font-size:18px;font-weight:900;margin-bottom:2px;color:#fff}
+.lc-r{font-size:11px;color:#4488CC;margin-bottom:2px}
+.lc-z{font-size:11px;color:#888;margin-bottom:5px}
+.lc-n{font-size:10px;color:#555;margin-bottom:7px;line-height:1.5}
+.lc-btn{width:100%;padding:6px;font-size:8px;font-weight:700;background:#4488CC;border:2px solid #000;color:#fff;cursor:pointer;box-shadow:2px 2px 0 #000;font-family:'Courier New',monospace;transition:all .1s}
+.lc-btn:hover{background:#5599dd;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #000}
+.qwrap{max-width:500px}
+.qprow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.qpbar{flex:1;height:8px;background:#333;border:2px solid #000;overflow:hidden}
+.qpfill{height:100%;background:#4488CC;transition:width .3s}
+.qpt{font-size:8px;font-weight:700;color:#4488CC}
+.qbox{background:#1A1A2E;border:4px solid #F8D030;padding:18px;margin-bottom:12px;text-align:center;box-shadow:4px 4px 0 #000}
+.qtype{font-size:8px;color:#555;margin-bottom:8px;letter-spacing:.08em}
+.qtxt{font-size:24px;font-weight:900;margin-bottom:5px;color:#fff}
+.qrom{font-size:13px;color:#4488CC;margin-bottom:3px}
+.qhint{font-size:11px;color:#888}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.qopt{background:#1A1A2E;border:3px solid #555;padding:11px;cursor:pointer;font-size:14px;font-weight:700;text-align:center;color:#fff;box-shadow:3px 3px 0 #000;font-family:'Courier New',monospace;transition:all .1s}
+.qopt:hover{border-color:#F8D030;transform:translate(-1px,-1px)}
+.qopt.ok{border-color:#3AA644;background:rgba(58,166,68,.2);color:#3AA644}
+.qopt.ng{border-color:#E8252A;background:rgba(232,37,42,.15);color:#E8252A}
+.qfb{background:#1A1A2E;border:3px solid #3AA644;padding:12px;text-align:center;margin-bottom:10px;display:none}
+.qfb.show{display:block}.qfb.bad{border-color:#E8252A}
+.qfe{font-size:26px;margin-bottom:5px}
+.qft{font-size:9px;font-weight:700;color:#3AA644;margin-bottom:3px;line-height:1.8}
+.qfb.bad .qft{color:#E8252A}
+.qfa{font-size:11px;color:#888}
+.qnext{width:100%;padding:11px;font-size:9px;font-weight:700;background:#3AA644;border:3px solid #000;color:#fff;cursor:pointer;box-shadow:4px 4px 0 #000;font-family:'Courier New',monospace;display:none;transition:all .1s}
+.qnext.show{display:block}.qnext:hover{background:#4abb54;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.wwrap{max-width:500px}
+.wcard{background:#1A1A2E;border:4px solid #444;padding:18px;text-align:center;margin-bottom:12px;box-shadow:4px 4px 0 #000}
+.wrom{font-size:20px;color:#4488CC;margin-bottom:5px;font-weight:700}
+.wzh{font-size:12px;color:#888}
+.wrow{display:flex;gap:7px;margin-bottom:10px}
+.winput{flex:1;background:#1A1A2E;border:3px solid #555;color:#fff;font-size:17px;padding:9px 11px;font-family:'Courier New',monospace;outline:none}
+.winput:focus{border-color:#F8D030}
+.wbtn{padding:9px 14px;font-size:8px;font-weight:700;background:#4488CC;border:3px solid #000;color:#fff;cursor:pointer;box-shadow:3px 3px 0 #000;font-family:'Courier New',monospace}
+.wbtn:hover{background:#5599dd}
+.vsearch{width:100%;background:#1A1A2E;border:3px solid #555;color:#fff;font-size:13px;padding:8px 11px;font-family:'Courier New',monospace;outline:none;margin-bottom:12px}
+.vsearch:focus{border-color:#F8D030}
+.vtable{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:12px}
+.vtable th{font-size:8px;font-weight:700;color:#444;padding:0 7px 7px;text-align:left;letter-spacing:.06em}
+.vrow{background:#1A1A2E}
+.vrow td{padding:8px 7px;border-top:2px solid #2a2a3e;border-bottom:2px solid #2a2a3e}
+.vrow td:first-child{border-left:2px solid #2a2a3e;font-size:17px;font-weight:900}
+.vrow td:last-child{border-right:2px solid #2a2a3e}
+.vrom{color:#4488CC;font-size:11px}
+.vcat{font-size:7px;font-weight:700;padding:2px 5px;background:#2a2a3e;color:#666;border:1px solid #333}
+.mcard{background:#1A1A2E;border:3px solid #444;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:11px}
+.mcard.done{border-color:#3AA644;opacity:.5}
+.mic{font-size:24px;flex-shrink:0}
+.mbody{flex:1}
+.mt{font-size:8px;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.6}
+.md{font-size:10px;color:#888;margin-bottom:5px}
+.mprow{display:flex;align-items:center;gap:6px}
+.mpbar{flex:1;height:6px;background:#333;border:2px solid #000;overflow:hidden}
+.mpfill{height:100%;background:#F8D030;transition:width .3s}
+.mpct{font-size:7px;font-weight:700;color:#F8D030}
+.mrew{font-size:7px;font-weight:700;color:#F8D030;text-align:right;flex-shrink:0}
+.msec{font-size:8px;font-weight:700;color:#444;margin:12px 0 7px;letter-spacing:.06em}
+.toast-px{position:absolute;bottom:12px;right:12px;background:#3AA644;border:3px solid #000;padding:8px 14px;font-size:9px;font-weight:700;color:#fff;box-shadow:4px 4px 0 #000;transform:translateX(200%);transition:transform .3s;pointer-events:none;z-index:10}
+.toast-px.show{transform:translateX(0)}
+.hm-t{font-size:9px;font-weight:700;color:#F8D030;margin:0 0 8px;letter-spacing:.5px}
+</style>
+
+<div class="hw" style="position:relative">
+<div class="hh">
+  <div class="hlogo">客語冒險島 <small>大埔腔 HAKKA ADVENTURE</small></div>
+  <div class="hstats">
+    <div class="hstat">🔥 <span id="hxs">0</span>天</div>
+    <div class="hstat">⭐ <span id="hxx">0</span> XP</div>
+    <div class="hstat">❤️ <span id="hxh">5</span>/5</div>
+  </div>
+</div>
+<div class="hbody">
+  <aside class="hsb">
+    <div class="mascot">🐯</div>
+    <div class="lv">LV.1 初學者</div>
+    <div class="hr2"></div>
+    <div class="nsec">學習地圖</div>
+    <button class="nbtn on" onclick="hgo('home')">🗺️ 冒險地圖</button>
+    <button class="nbtn" onclick="hgo('lesson')">📖 今日課程</button>
+    <button class="nbtn" onclick="hgo('quiz')">⚔️ 測驗挑戰</button>
+    <button class="nbtn" onclick="hgo('write')">✏️ 書寫練習</button>
+    <div class="nsec">我的資料</div>
+    <button class="nbtn" onclick="hgo('vocab')">📚 單字本</button>
+    <button class="nbtn" onclick="hgo('mission')">🏆 任務系統</button>
+  </aside>
+  <main class="hcont">
+    <div class="sc on" id="hs-home">
+      <div class="ptitle">🗺️ 冒險地圖</div>
+      <div class="mgrid">
+        <div class="mc" onclick="hgo('lesson')"><div class="mc-ic">🏠</div><div class="mc-t">第一關：日常問候</div><div class="mc-s">打招呼、自我介紹</div><div class="mc-pb"><div class="mc-pf" id="hmp1" style="width:0%"></div></div></div>
+        <div class="mc" onclick="hgo('quiz')"><div class="mc-ic">🔢</div><div class="mc-t">第二關：數字時間</div><div class="mc-s">數字 1-10</div><div class="mc-pb"><div class="mc-pf" style="width:0%"></div></div></div>
+        <div class="mc lk"><div class="mc-ic">🍜</div><div class="mc-t">第三關：飲食文化</div><div class="mc-s">🔒 待解鎖</div><div class="mc-pb"><div class="mc-pf" style="width:0%"></div></div></div>
+        <div class="mc lk"><div class="mc-ic">👨‍👩‍👧</div><div class="mc-t">第四關：家庭稱謂</div><div class="mc-s">🔒 待解鎖</div><div class="mc-pb"><div class="mc-pf" style="width:0%"></div></div></div>
+        <div class="mc lk"><div class="mc-ic">🌿</div><div class="mc-t">第五關：客家文化</div><div class="mc-s">🔒 待解鎖</div><div class="mc-pb"><div class="mc-pf" style="width:0%"></div></div></div>
+        <div class="mc lk"><div class="mc-ic">🎵</div><div class="mc-t">第六關：客家山歌</div><div class="mc-s">🔒 待解鎖</div><div class="mc-pb"><div class="mc-pf" style="width:0%"></div></div></div>
+      </div>
+      <div class="hm-t">📅 今日任務</div>
+      <div id="hhm"></div>
+    </div>
+    <div class="sc" id="hs-lesson">
+      <div class="ptitle">📖 今日課程：日常問候</div>
+      <div class="lg" id="hlc"></div>
+    </div>
+    <div class="sc" id="hs-quiz">
+      <div class="ptitle">⚔️ 測驗挑戰</div>
+      <div class="qwrap" id="hqi"></div>
+    </div>
+    <div class="sc" id="hs-write">
+      <div class="ptitle">✏️ 書寫練習</div>
+      <div class="wwrap" id="hwi"></div>
+    </div>
+    <div class="sc" id="hs-vocab">
+      <div class="ptitle">📚 單字本</div>
+      <input class="vsearch" id="hvs" placeholder="搜尋客語、中文或拼音..." oninput="hRenderVocab()">
+      <table class="vtable"><thead><tr><th>客語</th><th>拼音（大埔腔）</th><th>中文</th><th>類別</th></tr></thead><tbody id="hvtb"></tbody></table>
+    </div>
+    <div class="sc" id="hs-mission">
+      <div class="ptitle">🏆 任務系統</div>
+      <div class="msec">📅 每日任務</div><div id="hdm"></div>
+      <div class="msec">📆 每週任務</div><div id="hwm"></div>
+      <div class="msec">🗓️ 每月任務</div><div id="hmm"></div>
+    </div>
+  </main>
+</div>
+<div class="toast-px" id="htoast"></div>
+</div>
+
+<script>
+const HV=[
+  {h:'你好',r:'nginˇ hoˋ',zh:'你好',cat:'問候'},{h:'早安',r:'zoˋ on',zh:'早上好',cat:'問候'},
+  {h:'晚安',r:'von on',zh:'晚安',cat:'問候'},{h:'謝謝',r:'qia qia',zh:'謝謝',cat:'問候'},
+  {h:'對不起',r:'doiˋ m̀ hii',zh:'對不起',cat:'問候'},{h:'再見',r:'zoi gien',zh:'再見',cat:'問候'},
+  {h:'我',r:'ngai',zh:'我',cat:'代名詞'},{h:'你',r:'ngin',zh:'你',cat:'代名詞'},
+  {h:'佢',r:'gi',zh:'他/她',cat:'代名詞'},{h:'吃飯',r:'sii van',zh:'吃飯',cat:'動作'},
+  {h:'睡覺',r:'fan mien',zh:'睡覺',cat:'動作'},{h:'好',r:'hoˋ',zh:'好/很',cat:'形容詞'},
+  {h:'大',r:'tai',zh:'大',cat:'形容詞'},{h:'細',r:'se',zh:'小',cat:'形容詞'},
+  {h:'一',r:'id',zh:'一',cat:'數字'},{h:'二',r:'ngi',zh:'二',cat:'數字'},
+  {h:'三',r:'sam',zh:'三',cat:'數字'},{h:'四',r:'si',zh:'四',cat:'數字'},{h:'五',r:'ng',zh:'五',cat:'數字'},
+];
+const HL=[
+  {e:'👋',t:'打招呼',h:'你好',r:'nginˇ hoˋ',zh:'你好',n:'大埔腔特色：ngin 的 ng 從喉嚨發音'},
+  {e:'☀️',t:'早上問候',h:'早安',r:'zoˋ on',zh:'早上好',n:'早(zoˋ)有入聲調，發音短促'},
+  {e:'🌙',t:'晚上道別',h:'晚安',r:'von on',zh:'晚安',n:'von 類似廣東話的「晚」'},
+  {e:'🙏',t:'表達感謝',h:'謝謝',r:'qia qia',zh:'謝謝',n:'重複兩次，語氣輕鬆'},
+  {e:'✌️',t:'道別',h:'再見',r:'zoi gien',zh:'再見',n:'gien 韻母接近「間」'},
+  {e:'🗣️',t:'自稱',h:'我',r:'ngai',zh:'我',n:'ngai 是大埔腔特色，海陸腔說 nga'},
+];
+const HQ=[
+  {q:'你好',r:'nginˇ hoˋ',a:'你好',o:['你好','謝謝','再見','晚安'],hint:'這句客語什麼意思？'},
+  {q:'謝謝',r:'qia qia',a:'謝謝',o:['對不起','你好','謝謝','早安'],hint:'這句客語什麼意思？'},
+  {q:'再見',r:'zoi gien',a:'再見',o:['再見','睡覺','吃飯','晚安'],hint:'這句客語什麼意思？'},
+  {q:'ngai',r:'',a:'我',o:['你','他','我','佢'],hint:'這個拼音對應哪個字？'},
+  {q:'早安',r:'zoˋ on',a:'早上好',o:['晚安','早上好','再見','你好'],hint:'這句客語什麼意思？'},
+];
+const HMS={
+  d:[{id:'d1',i:'📖',t:'完成今日課程',d:'學習 3 個新單字',g:3,r:'＋50 XP'},
+     {id:'d2',i:'⚔️',t:'通過測驗',d:'答對 5 題',g:5,r:'＋80 XP'},
+     {id:'d3',i:'✏️',t:'書寫練習',d:'完成 2 題書寫',g:2,r:'＋30 XP'}],
+  w:[{id:'w1',i:'🔥',t:'連續 7 天登入',d:'每天都來學習',g:7,r:'＋300 XP'},
+     {id:'w2',i:'📚',t:'累積 30 個單字',d:'學習並記憶單字',g:30,r:'＋200 XP'}],
+  m:[{id:'m1',i:'🏆',t:'完成第一章',d:'通關日常問候全部關卡',g:6,r:'稱號：客語學徒'},
+     {id:'m2',i:'🌟',t:'連勝 20 題',d:'一次測驗全部答對',g:20,r:'稱號：客語達人'}]
+};
+let HS={xp:0,hp:5,streak:0,learned:[],p:{d1:0,d2:0,d3:0,w1:0,w2:0,m1:0,m2:0}};
+let hQ=0,hAns=false,hWI=0;
+function hSv(){try{localStorage.setItem('hakka-s2',JSON.stringify(HS));}catch(e){}}
+function hLoad(){try{const d=localStorage.getItem('hakka-s2');if(d)HS={...HS,...JSON.parse(d)};}catch(e){}}
+function hXp(n){HS.xp+=n;document.getElementById('hxx').textContent=HS.xp;hSv();}
+function hToast(m){const t=document.getElementById('htoast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+function hgo(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('hs-'+id).classList.add('on');
+  const mp={home:0,lesson:1,quiz:2,write:3,vocab:4,mission:5};
+  document.querySelectorAll('.nbtn')[mp[id]]?.classList.add('on');
+  if(id==='quiz')hInitQ();
+  if(id==='write')hInitW();
+  if(id==='vocab')hRenderVocab();
+  if(id==='mission')hRenderM();
+  if(id==='home')hRenderHM();
+}
+
+function hRenderL(){
+  document.getElementById('hlc').innerHTML=HL.map((l,i)=>`
+    <div class="lc"><div class="lc-ic">${l.e}</div><div class="lc-t">${l.t}</div>
+    <div class="lc-h">${l.h}</div><div class="lc-r">${l.r}</div>
+    <div class="lc-z">${l.zh}</div><div class="lc-n">💡 ${l.n}</div>
+    <button class="lc-btn" onclick="hLearn(${i})">學習此詞 ▶</button></div>`).join('');
+}
+function hLearn(i){
+  const w=HL[i];
+  if(!HS.learned.includes(w.h)){
+    HS.learned.push(w.h);HS.p.d1=Math.min(3,HS.p.d1+1);HS.p.m1=HS.learned.length;
+    hXp(20);hSv();hToast('＋20 XP！學會「'+w.h+'」');
+    document.getElementById('hmp1').style.width=(HS.learned.length/HL.length*100)+'%';
+    hRenderHM();
+  }else{hToast('「'+w.h+'」已學過囉！');}
+}
+
+function hInitQ(){hQ=0;hAns=false;hRQ();}
+function hRQ(){
+  const wrap=document.getElementById('hqi');
+  if(hQ>=HQ.length){
+    wrap.innerHTML=`<div class="qbox" style="border-color:#3AA644"><div class="qtype">測驗完成！</div>
+      <div class="qtxt">🏆</div><div style="font-size:13px;font-weight:700;color:#F8D030;margin:10px 0">${HQ.length}/${HQ.length} 全對！</div>
+      <div style="font-size:11px;color:#888">恭喜完成所有題目</div></div>
+      <button class="qnext show" onclick="hInitQ()">再挑戰 ↺</button>
+      <button class="qnext show" style="margin-top:7px;background:#4488CC" onclick="hgo('home')">回地圖 🗺️</button>`;
+    hXp(50);hToast('測驗完成！＋50 XP');hSv();return;
+  }
+  const q=HQ[hQ];const pct=(hQ/HQ.length)*100;hAns=false;
+  wrap.innerHTML=`
+    <div class="qprow"><div class="qpbar"><div class="qpfill" style="width:${pct}%"></div></div><div class="qpt">${hQ}/${HQ.length}</div></div>
+    <div class="qbox"><div class="qtype">第 ${hQ+1} 題</div><div class="qtxt">${q.q}</div><div class="qrom">${q.r}</div><div class="qhint">${q.hint}</div></div>
+    <div class="qopts" id="hqopts">${[...q.o].sort(()=>Math.random()-.5).map(o=>`<div class="qopt" onclick="hAns2('${o}','${q.a}')">${o}</div>`).join('')}</div>
+    <div class="qfb" id="hqfb"><div class="qfe" id="hqfe">🎉</div><div class="qft" id="hqft"></div><div class="qfa" id="hqfa"></div></div>
+    <button class="qnext" id="hqnext" onclick="hQ++;hRQ()">下一題 ▶</button>`;
+}
+function hAns2(sel,ans){
+  if(hAns)return;hAns=true;
+  const ok=sel===ans;
+  document.querySelectorAll('.qopt').forEach(o=>{
+    if(o.textContent===ans)o.classList.add('ok');
+    else if(o.textContent===sel&&!ok)o.classList.add('ng');
+  });
+  const fb=document.getElementById('hqfb');
+  if(ok){HS.p.d2=Math.min(5,HS.p.d2+1);fb.className='qfb show';document.getElementById('hqfe').textContent='🎉';document.getElementById('hqft').textContent='答對了！';document.getElementById('hqfa').textContent='「'+ans+'」正確！';hXp(15);hToast('＋15 XP！');}
+  else{fb.className='qfb bad show';document.getElementById('hqfe').textContent='💦';document.getElementById('hqft').textContent='答錯了！';document.getElementById('hqfa').textContent='正確答案是「'+ans+'」';if(HS.hp>0){HS.hp--;document.getElementById('hxh').textContent=HS.hp;hSv();}}
+  document.getElementById('hqnext').className='qnext show';
+}
+
+function hInitW(){hWI=Math.floor(Math.random()*HV.length);hRW();}
+function hRW(){
+  const w=HV[hWI];
+  document.getElementById('hwi').innerHTML=`
+    <div class="wcard"><div class="qtype">看拼音寫漢字</div><div class="wrom">${w.r}</div><div class="wzh">中文：${w.zh}</div></div>
+    <div class="wrow"><input class="winput" id="hwinput" placeholder="輸入客語漢字..." maxlength="10" onkeydown="if(event.key==='Enter')hCheckW('${w.h}')">
+    <button class="wbtn" onclick="hCheckW('${w.h}')">確認 ▶</button></div>
+    <div id="hwfb"></div>`;
+  document.getElementById('hwinput').focus();
+}
+function hCheckW(ans){
+  const v=document.getElementById('hwinput').value.trim();
+  const fb=document.getElementById('hwfb');
+  if(v===ans){
+    fb.innerHTML='<div class="qfb show" style="display:block"><div class="qfe">✨</div><div class="qft">完全正確！</div></div>';
+    HS.p.d3=Math.min(2,HS.p.d3+1);hXp(25);hToast('＋25 XP！');hSv();
+    setTimeout(()=>{hWI=(hWI+1)%HV.length;hRW();},1600);
+  }else{
+    fb.innerHTML='<div class="qfb bad show" style="display:block"><div class="qfe">💦</div><div class="qft">再試試！</div><div class="qfa">提示：「'+ans+'」</div></div>';
+  }
+}
+
+function hRenderVocab(){
+  const q=(document.getElementById('hvs')?.value||'').toLowerCase();
+  const f=HV.filter(v=>!q||v.h.includes(q)||v.r.toLowerCase().includes(q)||v.zh.includes(q));
+  document.getElementById('hvtb').innerHTML=f.map(v=>`<tr class="vrow"><td>${v.h}</td><td><span class="vrom">${v.r}</span></td><td>${v.zh}</td><td><span class="vcat">${v.cat}</span></td></tr>`).join('');
+}
+
+function hMC(m,prog){
+  const pct=Math.min(100,Math.round(((prog||0)/m.g)*100));
+  return`<div class="mcard${pct>=100?' done':''}"><div class="mic">${m.i}</div>
+    <div class="mbody"><div class="mt">${m.t}</div><div class="md">${m.d}</div>
+    <div class="mprow"><div class="mpbar"><div class="mpfill" style="width:${pct}%"></div></div><div class="mpct">${prog||0}/${m.g}</div></div></div>
+    <div class="mrew">${pct>=100?'✅':m.r}</div></div>`;
+}
+function hRenderM(){
+  document.getElementById('hdm').innerHTML=HMS.d.map(m=>hMC(m,HS.p[m.id])).join('');
+  document.getElementById('hwm').innerHTML=HMS.w.map(m=>hMC(m,HS.p[m.id])).join('');
+  document.getElementById('hmm').innerHTML=HMS.m.map(m=>hMC(m,HS.p[m.id])).join('');
+}
+function hRenderHM(){
+  document.getElementById('hhm').innerHTML=HMS.d.map(m=>hMC(m,HS.p[m.id])).join('');
+}
+
+hLoad();
+document.getElementById('hxx').textContent=HS.xp;
+document.getElementById('hxh').textContent=HS.hp;
+document.getElementById('hxs').textContent=HS.streak;
+hRenderL();hRenderHM();
+</script>
